@@ -61,3 +61,33 @@
   border-bottom: 1px solid rgba(46, 57, 70, 0.55);
   cursor: pointer;
 }
+
+.index-item:hover { background: var(--bg-elevated); }
+.index-item.selected { background: var(--amber-tint); border-left: 3px solid var(--amber); }
+.dot { width: 14px; height: 14px; border-radius: 4px; flex-shrink: 0; }
+.studied-mark { margin-left: auto; color: var(--jade); font-weight: 700; }
+
+.stage-pane {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 2rem;
+  gap: 1.5rem;
+}
+
+.mode-bar { display: flex; gap: 0.5rem; }
+.mode-btn {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg-pane);
+  color: var(--ink-dim);
+  cursor: pointer;
+}
+.mode-btn.active { background: var(--amber); color: #141009; font-weight: 700; border-color: var(--amber); }
+
+.dossier {
+  background: var(--bg-pane);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+}
