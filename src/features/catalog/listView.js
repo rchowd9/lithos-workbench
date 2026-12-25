@@ -24,3 +24,27 @@ export function mountCatalog(store) {
     listEl.innerHTML = visible.length
       ? ""
       : `<li class="index-item">No specimens match "${state.query}".</li>`;
+
+      visible.forEach((item) => {
+      const li = document.createElement("li");
+      li.className = "index-item" + (item.id === state.selectedId ? " selected" : "");
+      li.innerHTML = `
+        <span class="dot" style="background:${item.swatch}"></span>
+        <div>
+          <strong>${item.name}</strong>
+          <div style="font-size:0.78rem;color:var(--ink-dim)">${item.category} · H ${item.hardness}</div>
+        </div>
+        ${state.studied.has(item.id) ? `<span class="studied-mark">✓</span>` : ""}
+      `;
+      li.addEventListener("click", () => {
+        store.markStudied(item.id);
+        store.setState({ selectedId: item.id, mode: "inspector" });
+        location.hash = `specimen=${encodeURIComponent(item.id)}`;
+      });
+      listEl.appendChild(li);
+    });
+  }
+
+  store.subscribe(render);
+  return { render };
+}
