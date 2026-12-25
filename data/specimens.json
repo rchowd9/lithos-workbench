@@ -1,0 +1,38 @@
+[
+  {
+    "id": "quartz",
+    "name": "Quartz",
+    "category": "mineral",
+    "formula": "SiO₂",
+    "hardness": 7,
+    "luster": "Vitreous",
+    "streak": "None / white",
+    "acidTest": "No reaction",
+    "swatch": "linear-gradient(135deg,#e2e8f0,#94a3b8)",
+    "description": "Hexagonal framework silicate resistant to chemical and mechanical weathering."
+  },
+  {
+    "id": "calcite",
+    "name": "Calcite",
+    "category": "mineral",
+    "formula": "CaCO₃",
+    "hardness": 3,
+    "luster": "Vitreous to earthy",
+    "streak": "White",
+    "acidTest": "Vigorous effervescence (HCl)",
+    "swatch": "linear-gradient(135deg,#fef3c7,#cbd5e1)",
+    "description": "Carbonate mineral famous for rhombohedral cleavage and double refraction."
+  },
+  {
+    "id": "granite",
+    "name": "Granite",
+    "category": "igneous",
+    "formula": "Quartz + Feldspar + Biotite",
+    "hardness": 6.5,
+    "luster": "Phaneritic (coarse)",
+    "streak": "Rock (not applicable)",
+    "acidTest": "No reaction",
+    "swatch": "linear-gradient(135deg,#cbd5e1,#57534e)",
+    "description": "Slow-cooling plutonic rock forming continental crust."
+  }
+]
