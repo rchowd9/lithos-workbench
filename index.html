@@ -28,3 +28,23 @@
           <button class="tab" data-type="metamorphic" role="tab">Metamorphic</button>
         </div>
       </div>
+
+      <ul id="specimen-index" class="index-list"></ul>
+    </aside>
+
+    <section class="stage-pane" aria-label="Specimen Inspector and Lab">
+      <nav class="mode-bar" aria-label="Workbench Mode">
+        <button id="mode-inspector" class="mode-btn active" type="button">Inspector</button>
+        <button id="mode-quiz" class="mode-btn" type="button">ID Quiz</button>
+      </nav>
+
+      <div id="inspector-view" class="inspector-view"></div>
+      <div id="quiz-view" class="quiz-view hidden"></div>
+
+      <footer id="mohs-lab" class="mohs-lab" aria-label="Mohs Hardness Comparison"></footer>
+    </section>
+  </div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
