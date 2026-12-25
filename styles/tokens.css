@@ -1,0 +1,24 @@
+:root {
+  --bg-canvas: #0f1317;
+  --bg-pane: #161c22;
+  --bg-elevated: #1f2730;
+  --line: #2e3946;
+  --ink: #edf2f7;
+  --ink-dim: #94a3b8;
+  --amber: #e09f3e;
+  --amber-tint: rgba(224, 159, 62, 0.14);
+  --jade: #34d399;
+  --crimson: #f87171;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg-canvas);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+.hidden { display: none !important; }
