@@ -66,7 +66,7 @@ export function mountCatalog(store) {
       li.addEventListener("click", selectItem);
       li.addEventListener("keydown", (event) => {
         if (event.key === "Enter" || event.key === " ") {
-          event.preventEvent();
+          event.preventDefault();
           selectItem();
         }
       });

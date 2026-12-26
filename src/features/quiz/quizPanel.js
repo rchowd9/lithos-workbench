@@ -13,6 +13,8 @@ export function mountQuiz(store) {
         <div class="quiz-panel">
           <p class="eyebrow">SESSION COMPLETE</p>
           <h2>Score: ${score} / ${questions.length}</h2>
+          <div class="quiz-progress" aria-label="${score} correct out of ${questions.length}"><span style="width:${Math.round((score / questions.length) * 100)}%"></span></div>
+          <p style="margin-top:0.75rem;color:var(--ink-dim)">You answered ${score === questions.length ? "every question correctly." : `${score} of ${questions.length} correctly.`}</p>
           <button id="retry-quiz" class="primary-btn" type="button" style="margin-top:1rem">Run Again</button>
         </div>
       `;
