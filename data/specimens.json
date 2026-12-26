@@ -34,5 +34,41 @@
     "acidTest": "No reaction",
     "swatch": "linear-gradient(135deg,#cbd5e1,#57534e)",
     "description": "Slow-cooling plutonic rock forming continental crust."
+  },
+  {
+    "id": "feldspar",
+    "name": "Orthoclase Feldspar",
+    "category": "mineral",
+    "formula": "KAlSi₃O₈",
+    "hardness": 6,
+    "luster": "Vitreous",
+    "streak": "White",
+    "acidTest": "No reaction",
+    "swatch": "linear-gradient(135deg,#fda4af,#f5e6d3)",
+    "description": "A potassium feldspar with two cleavage directions meeting at roughly right angles."
+  },
+  {
+    "id": "sandstone",
+    "name": "Sandstone",
+    "category": "sedimentary",
+    "formula": "Dominantly SiO₂",
+    "hardness": 6,
+    "luster": "Clastic / granular",
+    "streak": "Rock (not applicable)",
+    "acidTest": "Usually no reaction",
+    "swatch": "linear-gradient(135deg,#fbbf24,#a16207)",
+    "description": "A clastic sedimentary rock formed from cemented sand-sized grains."
+  },
+  {
+    "id": "marble",
+    "name": "Marble",
+    "category": "metamorphic",
+    "formula": "CaCO₃",
+    "hardness": 3,
+    "luster": "Crystalline",
+    "streak": "White",
+    "acidTest": "Vigorous effervescence (HCl)",
+    "swatch": "linear-gradient(135deg,#ffffff,#d1d5db)",
+    "description": "A recrystallized carbonate rock formed by metamorphism of limestone or dolostone."
   }
 ]

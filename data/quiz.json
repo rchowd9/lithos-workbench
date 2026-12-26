@@ -4,5 +4,35 @@
     "options": ["Quartz", "Calcite", "Pyrite", "Obsidian"],
     "answer": 1,
     "explanation": "Calcite (CaCO₃) reacts with acid and defines 3 on the Mohs scale."
+  },
+  {
+    "prompt": "Which specimen is a coarse-grained intrusive igneous rock?",
+    "options": ["Sandstone", "Marble", "Granite", "Quartz"],
+    "answer": 2,
+    "explanation": "Granite cools slowly underground, allowing visible crystals of quartz, feldspar, and mica to form."
+  },
+  {
+    "prompt": "Which mineral defines hardness 7 on the Mohs scale?",
+    "options": ["Calcite", "Quartz", "Talc", "Gypsum"],
+    "answer": 1,
+    "explanation": "Quartz is the seventh benchmark and can scratch feldspar and softer materials."
+  },
+  {
+    "prompt": "What is the dominant component of sandstone?",
+    "options": ["Sand-sized grains", "Molten magma", "Intergrown halite", "Volcanic glass"],
+    "answer": 0,
+    "explanation": "Sandstone is a clastic sedimentary rock composed mainly of sand-sized grains, commonly quartz."
+  },
+  {
+    "prompt": "Which rock is formed by metamorphism of limestone?",
+    "options": ["Granite", "Sandstone", "Marble", "Obsidian"],
+    "answer": 2,
+    "explanation": "Marble forms when limestone or dolostone recrystallizes under heat and pressure."
+  },
+  {
+    "prompt": "Which luster describes quartz?",
+    "options": ["Metallic", "Vitreous", "Resinous", "Dull"],
+    "answer": 1,
+    "explanation": "Quartz typically has a glass-like, or vitreous, luster."
   }
 ]
