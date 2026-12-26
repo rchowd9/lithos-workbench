@@ -30,6 +30,7 @@
 }
 
 .search-wrap { padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--line); }
+.search-control { position: relative; }
 #query-input {
   width: 100%;
   padding: 0.6rem 0.75rem;
@@ -38,7 +39,23 @@
   background: var(--bg-canvas);
   color: var(--ink);
   margin-bottom: 0.65rem;
+  padding-right: 2.5rem;
 }
+.clear-query {
+  position: absolute;
+  right: 0.35rem;
+  top: 0.25rem;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-dim);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+.clear-query:hover { background: var(--bg-elevated); color: var(--ink); }
+.clear-query[hidden] { display: none; }
 
 .type-tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .tab {
@@ -64,6 +81,8 @@
 
 .index-item:hover { background: var(--bg-elevated); }
 .index-item.selected { background: var(--amber-tint); border-left: 3px solid var(--amber); }
+.index-item:focus-visible { outline: 2px solid var(--amber); outline-offset: -3px; }
+.index-item.empty-state { cursor: default; color: var(--ink-dim); }
 .dot { width: 14px; height: 14px; border-radius: 4px; flex-shrink: 0; }
 .studied-mark { margin-left: auto; color: var(--jade); font-weight: 700; }
 

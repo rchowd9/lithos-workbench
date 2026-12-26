@@ -16,6 +16,8 @@ export function createStore(initial = {}) {
     category: "all",
     selectedId: null,
     mode: "inspector",
+    loading: true,
+    error: null,
     studied: loadStudied(),
     ...initial
   };

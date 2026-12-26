@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f1317" />
+  <meta name="description" content="A field guide for studying minerals and rocks, their properties, and Mohs hardness." />
   <title>Lithos Workbench — Mineral &amp; Rock Field Guide</title>
   <link rel="stylesheet" href="styles/tokens.css" />
   <link rel="stylesheet" href="styles/workbench.css" />
@@ -19,23 +21,27 @@
       </header>
 
       <div class="search-wrap">
-        <input id="query-input" type="search" placeholder="Filter name, formula, luster..." />
-        <div id="type-tabs" class="type-tabs" role="tablist">
-          <button class="tab active" data-type="all" role="tab">All</button>
-          <button class="tab" data-type="mineral" role="tab">Mineral</button>
-          <button class="tab" data-type="igneous" role="tab">Igneous</button>
-          <button class="tab" data-type="sedimentary" role="tab">Sedimentary</button>
-          <button class="tab" data-type="metamorphic" role="tab">Metamorphic</button>
+        <label class="sr-only" for="query-input">Filter specimens</label>
+        <div class="search-control">
+          <input id="query-input" type="search" placeholder="Filter name, formula, luster..." autocomplete="off" />
+          <button id="clear-query" class="clear-query" type="button" aria-label="Clear specimen filter" title="Clear filter">×</button>
+        </div>
+        <div id="type-tabs" class="type-tabs" role="tablist" aria-label="Specimen category">
+          <button class="tab active" data-type="all" role="tab" aria-selected="true" type="button">All</button>
+          <button class="tab" data-type="mineral" role="tab" aria-selected="false" type="button">Mineral</button>
+          <button class="tab" data-type="igneous" role="tab" aria-selected="false" type="button">Igneous</button>
+          <button class="tab" data-type="sedimentary" role="tab" aria-selected="false" type="button">Sedimentary</button>
+          <button class="tab" data-type="metamorphic" role="tab" aria-selected="false" type="button">Metamorphic</button>
         </div>
       </div>
 
-      <ul id="specimen-index" class="index-list"></ul>
+      <ul id="specimen-index" class="index-list" aria-live="polite"></ul>
     </aside>
 
     <section class="stage-pane" aria-label="Specimen Inspector and Lab">
-      <nav class="mode-bar" aria-label="Workbench Mode">
-        <button id="mode-inspector" class="mode-btn active" type="button">Inspector</button>
-        <button id="mode-quiz" class="mode-btn" type="button">ID Quiz</button>
+      <nav class="mode-bar" aria-label="Workbench Mode" role="tablist">
+        <button id="mode-inspector" class="mode-btn active" type="button" role="tab" aria-selected="true" aria-controls="inspector-view">Inspector</button>
+        <button id="mode-quiz" class="mode-btn" type="button" role="tab" aria-selected="false" aria-controls="quiz-view">ID Quiz</button>
       </nav>
 
       <div id="inspector-view" class="inspector-view"></div>

@@ -22,8 +22,14 @@ export function mountInspector(store) {
           <div class="spec-box"><span>Streak</span><strong>${item.streak}</strong></div>
           <div class="spec-box"><span>Acid Test</span><strong>${item.acidTest}</strong></div>
         </div>
+        <button id="mark-studied" class="primary-btn studied-btn" type="button" ${state.studied.has(item.id) ? "disabled" : ""}>
+          ${state.studied.has(item.id) ? "Studied" : "Mark as studied"}
+        </button>
       </article>
     `;
+    container.querySelector("#mark-studied").addEventListener("click", () => {
+      store.markStudied(item.id);
+    });
   }
 
   store.subscribe(render);

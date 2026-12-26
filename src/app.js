@@ -20,6 +20,8 @@ store.subscribe((state) => {
   quizView.classList.toggle("hidden", !isQuiz);
   modeInspectorBtn.classList.toggle("active", !isQuiz);
   modeQuizBtn.classList.toggle("active", isQuiz);
+  modeInspectorBtn.setAttribute("aria-selected", String(!isQuiz));
+  modeQuizBtn.setAttribute("aria-selected", String(isQuiz));
 });
 
 mountCatalog(store);
@@ -28,16 +30,43 @@ mountMohsLab(store);
 mountQuiz(store);
 
 async function boot() {
-  const [specRes, quizRes] = await Promise.all([
-    fetch("./data/specimens.json"),
-    fetch("./data/quiz.json")
-  ]);
-  const [specimens, quiz] = await Promise.all([specRes.json(), quizRes.json()]);
+  try {
+    const [specRes, quizRes] = await Promise.all([
+      fetch("./data/specimens.json"),
+      fetch("./data/quiz.json")
+    ]);
+    if (!specRes.ok || !quizRes.ok) {
+      throw new Error("One or more data files could not be loaded.");
+    }
 
-  const hashMatch = location.hash.match(/specimen=([^&]+)/);
-  const initialId = hashMatch ? decodeURIComponent(hashMatch[1]) : specimens[0]?.id;
+    const [specimens, quiz] = await Promise.all([specRes.json(), quizRes.json()]);
+    if (!Array.isArray(specimens) || !Array.isArray(quiz)) {
+      throw new Error("The archive returned invalid data.");
+    }
 
-  store.setState({ specimens, quiz, selectedId: initialId });
+    const readIdFromHash = () => {
+      const hashMatch = location.hash.match(/specimen=([^&]+)/);
+      return hashMatch ? decodeURIComponent(hashMatch[1]) : specimens[0]?.id;
+    };
+    const initialId = readIdFromHash();
+    store.setState({ specimens, quiz, selectedId: initialId, loading: false, error: null });
+
+    window.addEventListener("hashchange", () => {
+      const id = readIdFromHash();
+      if (specimens.some((item) => item.id === id)) {
+        store.setState({ selectedId: id, mode: "inspector" });
+      }
+    });
+  } catch (error) {
+    store.setState({ loading: false, error: error instanceof Error ? error.message : "Unable to load Lithos." });
+    inspectorView.innerHTML = `
+      <article class="dossier error-panel" role="alert">
+        <p class="eyebrow">ARCHIVE ERROR</p>
+        <h2>Unable to open the field guide</h2>
+        <p>Check that this app is being served over HTTP and that the JSON files are available.</p>
+      </article>
+    `;
+  }
 }
 
 boot();
