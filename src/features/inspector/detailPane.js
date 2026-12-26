@@ -1,8 +1,10 @@
+import { formatHardness, getSelectedSpecimen } from "./specimenUtils.js";
+
 export function mountInspector(store) {
   const container = document.getElementById("inspector-view");
 
   function render(state) {
-    const item = state.specimens.find((s) => s.id === state.selectedId) || state.specimens[0];
+    const item = getSelectedSpecimen(state.specimens, state.selectedId);
     if (!item) return;
 
     container.innerHTML = `
@@ -17,7 +19,7 @@ export function mountInspector(store) {
         </div>
         <p>${item.description}</p>
         <div class="spec-matrix">
-          <div class="spec-box"><span>Mohs Hardness</span><strong>${item.hardness} / 10</strong></div>
+          <div class="spec-box"><span>Mohs Hardness</span><strong>${formatHardness(item.hardness)}</strong></div>
           <div class="spec-box"><span>Luster / Fabric</span><strong>${item.luster}</strong></div>
           <div class="spec-box"><span>Streak</span><strong>${item.streak}</strong></div>
           <div class="spec-box"><span>Acid Test</span><strong>${item.acidTest}</strong></div>

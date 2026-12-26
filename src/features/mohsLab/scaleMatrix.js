@@ -1,14 +1,11 @@
-const MOHS_BENCHMARKS = [
-  "Talc", "Gypsum", "Calcite", "Fluorite", "Apatite",
-  "Orthoclase", "Quartz", "Topaz", "Corundum", "Diamond"
-];
+import { getMohsLevel, MOHS_BENCHMARKS } from "./hardnessUtils.js";
 
 export function mountMohsLab(store) {
   const el = document.getElementById("mohs-lab");
 
   function render(state) {
     const item = state.specimens.find((s) => s.id === state.selectedId) || state.specimens[0];
-    const target = item ? Math.round(item.hardness) : 0;
+    const target = item ? getMohsLevel(item.hardness) : 0;
 
     el.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center">
