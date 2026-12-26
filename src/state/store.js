@@ -2,7 +2,8 @@ const STORAGE_KEY = "lithos.studied.v1";
 
 function loadStudied() {
   try {
-    return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    return new Set(Array.isArray(saved) ? saved : []);
   } catch {
     return new Set();
   }

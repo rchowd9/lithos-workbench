@@ -8,9 +8,14 @@
     Cache-Control = "public, max-age=3600"
 
 [[headers]]
-  for = "/src/*.js"
+  for = "/src/*"
   [headers.values]
     Content-Type = "application/javascript; charset=utf-8"
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/styles/*"
+  [headers.values]
     Cache-Control = "public, max-age=86400"
 
 [[redirects]]
